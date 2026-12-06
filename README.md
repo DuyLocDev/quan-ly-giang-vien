@@ -9,7 +9,7 @@ Dự án thực hành môn MH31 - Xây dựng website bằng phần mềm mã ng
  
 ## Tác giả
  
-- Nguyễn Văn An - Lớp CĐ Lập trình máy tính K17 - Trường Cao đẳng nghề Bách khoa Hà Nội
+- DuyLocDev - Lớp CĐ Lập trình máy tính K16 - Trường Cao đẳng nghề Bách khoa Hà Nội
  
 ## Giấy phép
  
