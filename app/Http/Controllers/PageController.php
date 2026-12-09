@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GiangVien;
+
 class PageController extends Controller
 {
     // Hiển thị trang giới thiệu: truyền dữ liệu bằng mảng
@@ -13,51 +15,12 @@ class PageController extends Controller
             'congNghe' => ['PHP 8.2', 'Laravel 12', 'MySQL', 'Bootstrap 5', 'Git/GitHub'],
         ]);
     }
-    // danh sách giảng viên dữ liệu mẫu
+
+    // Hiển thị danh sách giảng viên lấy từ cơ sở dữ liệu
     public function danhSachGiangVien()
     {
-        $giangViens = [
-            [
-                'ma_gv' => 'GV001',
-                'ho_ten' => 'Trần Minh Đức',
-                'email' => 'ductm@hactech.edu.vn',
-                'so_dien_thoai' => '0912345601',
-                'don_vi' => 'Khoa Công nghệ thông tin',
-                'bang_cap' => 'Tiến sĩ',
-            ],
-            [
-                'ma_gv' => 'GV002',
-                'ho_ten' => 'Lê Thị Thu Hà',
-                'email' => 'haltt@hactech.edu.vn',
-                'so_dien_thoai' => '0912345602',
-                'don_vi' => 'Tổ Kỹ thuật phần mềm',
-                'bang_cap' => 'Thạc sĩ',
-            ],
-            [
-                'ma_gv' => 'GV003',
-                'ho_ten' => 'Phạm Quốc Huy',
-                'email' => 'huypq@hactech.edu.vn',
-                'so_dien_thoai' => '0912345603',
-                'don_vi' => 'Tổ Kỹ thuật phần mềm',
-                'bang_cap' => 'Đại học',
-            ],
-            [
-                'ma_gv' => 'GV004',
-                'ho_ten' => 'Đỗ Thị Lan Anh',
-                'email' => 'anhdtl@hactech.edu.vn',
-                'so_dien_thoai' => '0912345604',
-                'don_vi' => 'Tổ Kỹ thuật phần cứng máy tính',
-                'bang_cap' => 'Thạc sĩ',
-            ],
-            [
-                'ma_gv' => 'GV005',
-                'ho_ten' => 'Vũ Hoàng Nam',
-                'email' => 'namvh@hactech.edu.vn',
-                'so_dien_thoai' => '0912345605',
-                'don_vi' => 'Tổ Kỹ thuật đồ họa máy tính',
-                'bang_cap' => 'Đại học',
-            ],
-        ];
+        // with(): nạp sẵn đơn vị (kèm đơn vị cha) và bằng cấp của tất cả giảng viên
+        $giangViens = GiangVien::with(['donVi.parent', 'bangCap'])->orderBy('ma_gv')->get();
 
         return view('pages.giang-vien', compact('giangViens'));
     }
