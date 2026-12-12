@@ -32,4 +32,13 @@ class GiangVien extends Model
     {
         return $this->hasOne(User::class, 'giangvien_id');
     }
+
+    // Sinh mã giảng viên tiếp theo: mã lớn nhất GV020 -> GV021
+    public static function taoMaMoi(): string
+    {
+        $maLonNhat = static::orderByDesc('ma_gv')->value('ma_gv');
+        $soTiepTheo = $maLonNhat ? (int) substr($maLonNhat, 2) + 1 : 1;
+
+        return sprintf('GV%03d', $soTiepTheo);
+    }
 }

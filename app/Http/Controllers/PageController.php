@@ -17,11 +17,12 @@ class PageController extends Controller
     }
 
     // Hiển thị danh sách giảng viên lấy từ cơ sở dữ liệu
-    public function danhSachGiangVien()
-    {
-        // with(): nạp sẵn đơn vị (kèm đơn vị cha) và bằng cấp của tất cả giảng viên
-        $giangViens = GiangVien::with(['donVi.parent', 'bangCap'])->orderBy('ma_gv')->get();
+    // public function danhSachGiangVien()
+    // {
+    //     // with(): nạp sẵn đơn vị (kèm đơn vị cha) và bằng cấp của tất cả giảng viên
+    //     $giangViens = GiangVien::with(['donVi.parent', 'bangCap'])->orderBy('ma_gv')->get();
 
-        return view('pages.giang-vien', compact('giangViens'));
-    }
+    //     return view('pages.giang-vien', compact('giangViens'));
+    // }
+
 }
