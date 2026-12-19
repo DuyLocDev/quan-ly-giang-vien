@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             BangCapSeeder::class,
             VaiTroSeeder::class,
             GiangVienSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

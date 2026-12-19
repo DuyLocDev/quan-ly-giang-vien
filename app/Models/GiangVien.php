@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Builder;
 
 class GiangVien extends Model
 {
@@ -40,5 +41,25 @@ class GiangVien extends Model
         $soTiepTheo = $maLonNhat ? (int) substr($maLonNhat, 2) + 1 : 1;
 
         return sprintf('GV%03d', $soTiepTheo);
+    }
+    /**
+     * Scope lọc danh sách theo quyền xem của tài khoản, dùng: GiangVien::hienThiCho($user)
+     * - Quản trị viên, Trưởng khoa: xem tất cả
+     * - Tổ trưởng chuyên môn: xem giảng viên cùng tổ
+     * - Giảng viên: chỉ xem bản thân
+     */
+    public function scopeHienThiCho(Builder $query, User $user): void
+    {
+        if ($user->coVaiTro('admin') || $user->coVaiTro('truong_khoa')) {
+            return;
+        }
+
+        if ($user->coVaiTro('to_truong')) {
+            $query->where('donvi_id', $user->giangVien->donvi_id);
+
+            return;
+        }
+
+        $query->where('id', $user->giangvien_id);
     }
 }

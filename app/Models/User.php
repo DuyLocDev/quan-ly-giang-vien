@@ -61,4 +61,14 @@ class User extends Authenticatable
     {
         return $this->belongsTo(GiangVien::class, 'giangvien_id');
     }
+    // Kiểm tra tài khoản có vai trò với mã cho trước, ví dụ coVaiTro('admin')
+    public function coVaiTro(string $maVaiTro): bool
+    {
+        return $this->vaiTro->ma_vai_tro === $maVaiTro;
+    }
+
+    public function laAdmin(): bool
+    {
+        return $this->coVaiTro('admin');
+    }
 }

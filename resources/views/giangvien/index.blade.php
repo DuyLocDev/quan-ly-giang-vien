@@ -8,9 +8,12 @@
         <h1 class="page-title">Quản lý giảng viên</h1>
         <p class="page-subtitle">Quản lý thông tin giảng viên và nhân viên</p>
     </div>
+    {{-- Chỉ người có quyền thêm (admin) mới thấy nút --}}
+    @can('create', App\Models\GiangVien::class)
     <a href="{{ route('giangvien.create') }}" class="btn btn-hactech">
         <i class="bi bi-plus-lg"></i> Thêm giảng viên
     </a>
+    @endcan
 </div>
 
 <div class="card-box">
@@ -89,9 +92,12 @@
                         <a href="{{ route('giangvien.show', $giangVien) }}" class="action-icon text-secondary" title="Xem">
                             <i class="bi bi-eye"></i>
                         </a>
+                        @can('update', $giangVien)
                         <a href="{{ route('giangvien.edit', $giangVien) }}" class="action-icon text-dark" title="Sửa">
                             <i class="bi bi-pencil"></i>
                         </a>
+                        @endcan
+                        @can('delete', $giangVien)
                         {{-- Form xóa: gửi POST kèm _method=DELETE; confirm() hỏi lại trước khi gửi --}}
                         <form action="{{ route('giangvien.destroy', $giangVien) }}" method="POST" class="d-inline"
                             onsubmit="return confirm('Bạn có chắc chắn muốn xóa giảng viên {{ $giangVien->ho_ten }}?');">
@@ -101,6 +107,7 @@
                                 <i class="bi bi-trash"></i>
                             </button>
                         </form>
+                        @endcan
                     </td>
                 </tr>
                 @empty

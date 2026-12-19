@@ -29,6 +29,7 @@ class UpdateGiangVienRequest extends FormRequest
             'so_dien_thoai' => ['required', 'regex:/^0[0-9]{9}$/'],
             'donvi_id' => 'required|exists:donvi,id',
             'bangcap_id' => 'nullable|exists:bangcap,id',
+            'vaitro_id' => 'nullable|exists:vaitro,id',
         ];
     }
 
@@ -50,6 +51,7 @@ class UpdateGiangVienRequest extends FormRequest
             'donvi_id.required' => 'Vui lòng chọn đơn vị.',
             'donvi_id.exists' => 'Đơn vị đã chọn không tồn tại.',
             'bangcap_id.exists' => 'Bằng cấp đã chọn không tồn tại.',
+            'vaitro_id.exists' => 'Vai trò đã chọn không tồn tại.',
         ];
     }
 }

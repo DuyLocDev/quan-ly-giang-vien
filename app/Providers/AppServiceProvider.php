@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Gate;
+use App\Models\User;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,5 +24,9 @@ class AppServiceProvider extends ServiceProvider
     {
         // Dùng giao diện phân trang của Bootstrap 5
         Paginator::useBootstrapFive();
+        // Quyền quản trị danh mục (bằng cấp): chỉ tài khoản admin
+        Gate::define('quan-tri', function (User $user) {
+            return $user->laAdmin();
+        });
     }
 }

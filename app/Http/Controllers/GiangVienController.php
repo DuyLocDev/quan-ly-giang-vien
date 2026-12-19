@@ -8,6 +8,8 @@ use App\Models\BangCap;
 use App\Models\DonVi;
 use App\Models\GiangVien;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use App\Models\VaiTro;
 
 class GiangVienController extends Controller
 {
@@ -16,12 +18,18 @@ class GiangVienController extends Controller
      */
     public function index(Request $request)
     {
+        /**
+         * Hiển thị danh sách giảng viên có tìm kiếm và lọc
+         */
+
         $tuKhoa = $request->input('tu_khoa');
         $maGv = $request->input('ma_gv');
         $donViId = $request->input('donvi_id');
         $bangCapId = $request->input('bangcap_id');
 
         $giangViens = GiangVien::with(['donVi.parent', 'bangCap'])
+            // Chỉ lấy những giảng viên người đang đăng nhập được phép xem
+            ->hienThiCho(auth('web')->user())
             // when(điều kiện, hàm): chỉ thêm điều kiện khi người dùng có nhập
             ->when($tuKhoa, function ($query, $tuKhoa) {
                 // Nhóm 2 điều kiện OR trong một hàm để sinh ngoặc: (ho_ten LIKE ... OR email LIKE ...)
@@ -53,6 +61,7 @@ class GiangVienController extends Controller
 
 
 
+
         //$giangViens = GiangVien::with(['donVi.parent', 'bangCap'])->orderBy('ma_gv')->paginate(10);
 
         // return view('giangvien.index', compact('giangViens'));
@@ -63,6 +72,7 @@ class GiangVienController extends Controller
      */
     public function create()
     {
+        Gate::authorize('create', GiangVien::class);
         // Lấy các khoa (đơn vị gốc) kèm các tổ con để hiển thị trong ô chọn đơn vị
         $khoas = DonVi::with('children')->whereNull('parent_id')->get();
         $bangCaps = BangCap::all();
@@ -75,6 +85,7 @@ class GiangVienController extends Controller
      */
     public function store(StoreGiangVienRequest $request)
     {
+        Gate::authorize('create', GiangVien::class);
         $data = $request->validated();
         $data['ma_gv'] = GiangVien::taoMaMoi();
 
@@ -90,6 +101,7 @@ class GiangVienController extends Controller
      */
     public function show(GiangVien $giangvien)
     {
+        Gate::authorize('view', $giangvien);
         $giangVien = $giangvien->load(['donVi.parent', 'bangCap']);
 
         return view('giangvien.show', compact('giangVien'));
@@ -100,11 +112,13 @@ class GiangVienController extends Controller
      */
     public function edit(GiangVien $giangvien)
     {
+        Gate::authorize('update', $giangvien);
         $giangVien = $giangvien->load(['donVi.parent', 'bangCap']);
         $khoas = DonVi::with('children')->whereNull('parent_id')->get();
         $bangCaps = BangCap::all();
+        $vaiTros = VaiTro::all();
 
-        return view('giangvien.edit', compact('giangVien', 'khoas', 'bangCaps'));
+        return view('giangvien.edit', compact('giangVien', 'khoas', 'bangCaps', 'vaiTros'));
     }
 
 
@@ -113,6 +127,7 @@ class GiangVienController extends Controller
      */
     public function update(UpdateGiangVienRequest $request, GiangVien $giangvien)
     {
+        Gate::authorize('update', $giangvien);
         $giangvien->update($request->validated());
 
         return redirect()->route('giangvien.show', $giangvien)
@@ -124,6 +139,7 @@ class GiangVienController extends Controller
      */
     public function destroy(GiangVien $giangvien)
     {
+        Gate::authorize('delete', $giangvien);
         if ($giangvien->user()->exists()) {
             return redirect()->route('giangvien.index')
                 ->with('error', 'Không thể xóa giảng viên ' . $giangvien->ho_ten . ' vì đã có tài khoản đăng nhập.');

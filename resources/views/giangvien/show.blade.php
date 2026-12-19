@@ -37,6 +37,8 @@
             <td>{{ $giangVien->created_at->format('d/m/Y H:i') }}</td>
         </tr>
     </table>
+    {{-- Nút Sửa, Xóa chỉ hiện với người có quyền theo GiangVienPolicy --}}
+    @can('update', $giangVien)
     <div class="d-flex gap-2 mt-3">
         <a href="{{ route('giangvien.edit', $giangVien) }}" class="btn btn-outline-dark btn-sm">
             <i class="bi bi-pencil"></i> Sửa
@@ -48,7 +50,6 @@
             <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i> Xóa</button>
         </form>
     </div>
-
-
+    @endcan
 </div>
 @endsection

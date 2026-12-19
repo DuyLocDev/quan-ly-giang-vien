@@ -73,6 +73,24 @@
                 <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
+            {{-- Vai trò chỉ chỉnh được khi giảng viên đã có tài khoản đăng nhập --}}
+            <div class="col-md-6">
+                <label for="vaitro_id" class="form-label">Vai trò tài khoản</label>
+                @if ($giangVien->user)
+                <select name="vaitro_id" id="vaitro_id" class="form-select soft @error('vaitro_id') is-invalid @enderror">
+                    @foreach ($vaiTros as $vaiTro)
+                    <option value="{{ $vaiTro->id }}" {{ old('vaitro_id', $giangVien->user->vaitro_id) == $vaiTro->id ? 'selected' : '' }}>
+                        {{ $vaiTro->ten_vai_tro }}
+                    </option>
+                    @endforeach
+                </select>
+                @error('vaitro_id')
+                <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+                @else
+                <input type="text" class="form-control soft" value="Chưa có tài khoản" disabled>
+                @endif
+            </div>
         </div>
 
         <div class="d-flex justify-content-end gap-2 mt-4">
